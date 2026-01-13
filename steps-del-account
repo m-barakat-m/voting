@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كيفية حذف حسابك | تطبيقنا</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #4285f4 0%, #34a853 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card h2 {
+            color: #4285f4;
+            margin-bottom: 20px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card h2 i {
+            background-color: #e8f0fe;
+            padding: 10px;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+        
+        .step {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            padding: 20px;
+            border-radius: 10px;
+            background-color: #f8f9fa;
+            border-right: 4px solid #4285f4;
+        }
+        
+        .step-number {
+            background-color: #4285f4;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.2rem;
+        }
+        
+        .step-content p {
+            color: #555;
+            margin-bottom: 10px;
+        }
+        
+        .step-image {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #eee;
+            display: block;
+        }
+        
+        .important-note {
+            background-color: #fff8e1;
+            border-right: 4px solid #ffc107;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .important-note h3 {
+            color: #ff9800;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .warning-section {
+            background-color: #ffebee;
+            border-right: 4px solid #f44336;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+        }
+        
+        .warning-section h3 {
+            color: #d32f2f;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .warning-list {
+            padding-right: 20px;
+            margin-top: 15px;
+        }
+        
+        .warning-list li {
+            margin-bottom: 10px;
+            color: #555;
+        }
+        
+        .contact-section {
+            background-color: #e8f5e9;
+            border-right: 4px solid #4caf50;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        .contact-section h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .contact-item i {
+            background-color: #c8e6c9;
+            padding: 12px;
+            border-radius: 50%;
+            color: #2e7d32;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .app-button {
+            display: inline-block;
+            background-color: #4285f4;
+            color: white;
+            padding: 14px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 6px rgba(66, 133, 244, 0.2);
+        }
+        
+        .app-button:hover {
+            background-color: #3367d6;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(66, 133, 244, 0.3);
+        }
+        
+        .app-button i {
+            margin-left: 8px;
+        }
+        
+        @media (max-width: 768px) {
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 20px;
+            }
+            
+            .step {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .step-number {
+                width: 35px;
+                height: 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1><i class="fas fa-user-minus"></i> كيفية حذف حسابك من تطبيقنا</h1>
+        <p>هذه الصفحة تشرح الخطوات اللازمة لحذف حسابك وبياناتك المرتبطة به من داخل تطبيقنا</p>
+    </div>
+    
+    <div class="container">
+        <div class="card">
+            <h2><i class="fas fa-info-circle"></i> معلومات مهمة قبل البدء</h2>
+            <p>قبل حذف حسابك، يرجى الانتباه إلى النقاط التالية:</p>
+            
+            <div class="important-note">
+                <h3><i class="fas fa-exclamation-triangle"></i> ملاحظة هامة</h3>
+                <p>عملية حذف الحساب نهائية ولا يمكن التراجع عنها. بمجرد حذف حسابك:</p>
+                <ul class="warning-list">
+                    <li>سيتم حذف جميع بياناتك الشخصية من خوادمنا</li>
+                    <li>ستفقد الوصول إلى جميع محتوياتك وبيانات التطبيق</li>
+                    <li>لن تتمكن من استعادة أي معلومات بعد الحذف</li>
+                    <li>إذا أردت العودة لاستخدام التطبيق، ستحتاج إلى إنشاء حساب جديد</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card">
+            <h2><i class="fas fa-list-ol"></i> خطوات حذف الحساب من داخل التطبيق</h2>
+            <p>اتبع هذه الخطوات لحذف حسابك بشكل كامل:</p>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>افتح تطبيقنا على جهازك</h3>
+                        <p>قم بتشغيل تطبيقنا على هاتفك أو جهازك اللوحي وتأكد من أنك مسجل الدخول إلى الحساب الذي تريد حذفه.</p>
+                        <button class="app-button" id="openAppBtn">
+                            <i class="fas fa-external-link-alt"></i> افتح التطبيق
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>اذهب إلى صفحة الإعدادات</h3>
+                        <p>اضغط على أيقونة الملف الشخصي أو القائمة الرئيسية، ثم ابحث عن خيار "الإعدادات" أو "Settings".</p>
+                        <img src="https://via.placeholder.com/300x200/4285f4/ffffff?text=صفحة+الإعدادات" alt="صفحة الإعدادات" class="step-image">
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>انتقل إلى قسم الخصوصية والحساب</h3>
+                        <p>في صفحة الإعدادات، ابحث عن قسم "الخصوصية" أو "الحساب" أو "Account Settings".</p>
+                        <img src="https://via.placeholder.com/300x200/34a853/ffffff?text=قسم+الحساب" alt="قسم الخصوصية والحساب" class="step-image">
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>اختر "حذف الحساب"</h3>
+                        <p>ابحث عن خيار "حذف الحساب" أو "Delete Account" واضغط عليه.</p>
+                        <img src="https://via.placeholder.com/300x200/ea4335/ffffff?text=خيار+حذف+الحساب" alt="خيار حذف الحساب" class="step-image">
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>اتبع تعليمات التأكيد</h3>
+                        <p>سيطلب التطبيق تأكيد قرارك. قد تحتاج إلى إدخال كلمة المرور أو النقر على رابط تأكيد يرسل إلى بريدك الإلكتروني.</p>
+                        <p>بعد التأكيد، سيتم حذف حسابك وبياناتك بشكل نهائي.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="warning-section">
+            <h3><i class="fas fa-exclamation-circle"></i> تحذيرات هامة</h3>
+            <p>يرجى الانتباه إلى ما يلي قبل حذف حسابك:</p>
+            <ul class="warning-list">
+                <li>سيتم إلغاء أي اشتراكات نشطة تلقائيًا، لكن لن يتم استرداد المبالغ المدفوعة مسبقًا</li>
+                <li>إذا كنت تشارك في أي نشاطات جماعية، سيتم إزالتك منها</li>
+                <li>قد تستغرق عملية الحذف الكامل للبيانات حتى 30 يومًا من أنظمتنا الاحتياطية</li>
+                <li>بعض البيانات المجمعة وغير القابلة للتعريف قد تحتفظ بها لأغراض إحصائية</li>
+            </ul>
+        </div>
+        
+        <div class="contact-section">
+            <h3><i class="fas fa-headset"></i> هل تحتاج مساعدة؟</h3>
+            <p>إذا واجهت أي مشكلة في عملية حذف الحساب، أو لديك أي استفسارات، يمكنك التواصل معنا عبر:</p>
+            
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>البريد الإلكتروني</strong>
+                        <p>privacy@ourapp.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-question-circle"></i>
+                    <div>
+                        <strong>مركز المساعدة</strong>
+                        <p>help.ourapp.com</p>
+                    </div>
+                </div>
+                
+                <div class="contact-item">
+                    <i class="fas fa-clock"></i>
+                    <div>
+                        <strong>وقت الاستجابة</strong>
+                        <p>خلال ٢٤-٤٨ ساعة في أيام العمل</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>© 2023 تطبيقنا. جميع الحقوق محفوظة.</p>
+        <p>آخر تحديث: نوفمبر 2023 | <a href="#" style="color: #4285f4;">سياسة الخصوصية</a></p>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // زر فتح التطبيق
+            const openAppBtn = document.getElementById('openAppBtn');
+            
+            openAppBtn.addEventListener('click', function() {
+                // محاولة فتح التطبيق إذا كان مثبتًا
+                const appScheme = 'ourapp://delete-account';
+                window.location.href = appScheme;
+                
+                // إذا فشل فتح التطبيق، توجيه إلى متجر التطبيقات
+                setTimeout(function() {
+                    if (document.hidden) {
+                        // التطبيق تم فتحه
+                        console.log('تم فتح التطبيق');
+                    } else {
+                        // فتح متجر التطبيقات كبديل
+                        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+                        const storeUrl = isIOS 
+                            ? 'https://apps.apple.com/app/id123456789' 
+                            : 'https://play.google.com/store/apps/details?id=com.ourapp';
+                        
+                        window.location.href = storeUrl;
+                    }
+                }, 500);
+            });
+            
+            // تأثيرات تفاعلية للخطوات
+            const steps = document.querySelectorAll('.step');
+            
+            steps.forEach(step => {
+                step.addEventListener('mouseenter', function() {
+                    this.style.backgroundColor = '#f0f7ff';
+                });
+                
+                step.addEventListener('mouseleave', function() {
+                    this.style.backgroundColor = '#f8f9fa';
+                });
+            });
+            
+            // عرض رسالة تأكيد عند النقر على أي خطوة
+            steps.forEach((step, index) => {
+                step.addEventListener('click', function() {
+                    const stepTitles = [
+                        "فتح التطبيق",
+                        "الإعدادات",
+                        "الخصوصية والحساب",
+                        "حذف الحساب",
+                        "التأكيد النهائي"
+                    ];
+                    
+                    alert(`الخطوة ${index + 1}: ${stepTitles[index]}\n\nهذه الخطوة ضرورية لإكمال عملية حذف حسابك.`);
+                });
+            });
+            
+            // إضافة مؤقت لعرض الرسالة التذكيرية
+            setTimeout(() => {
+                const reminder = confirm("تذكير: عملية حذف الحساب نهائية ولا يمكن التراجع عنها. هل تريد الاستمرار في قراءة التعليمات؟");
+                if (!reminder) {
+                    window.scrollTo({top: 0, behavior: 'smooth'});
+                }
+            }, 10000);
+        });
+    </script>
+</body>
+</html>
