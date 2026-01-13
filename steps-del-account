@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>كيفية حذف حسابك | تطبيقنا</title>
+    <title>كيفية حذف حسابك | تطبيق Voting</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
     <style>
@@ -36,6 +36,24 @@
         .header h1 {
             font-size: 2.2rem;
             margin-bottom: 10px;
+        }
+        
+        .app-brand {
+            display: inline-block;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 8px 20px;
+            border-radius: 50px;
+            margin: 15px 0;
+            font-weight: 700;
+            font-size: 1.3rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .app-brand i {
+            margin-left: 8px;
+            color: #ffd700;
         }
         
         .header p {
@@ -279,6 +297,9 @@
 <body>
     <div class="header">
         <h1><i class="fas fa-user-minus"></i> كيفية حذف حسابك من تطبيقنا</h1>
+        <div class="app-brand">
+            <i class="fas fa-vote-yea"></i> تطبيق Voting
+        </div>
         <p>هذه الصفحة تشرح الخطوات اللازمة لحذف حسابك وبياناتك المرتبطة به من داخل تطبيقنا</p>
     </div>
     
@@ -373,7 +394,7 @@
                     <i class="fas fa-envelope"></i>
                     <div>
                         <strong>البريد الإلكتروني</strong>
-                        <p>privacy@ourapp.com</p>
+                        <p>privacy@voting-app.com</p>
                     </div>
                 </div>
                 
@@ -381,7 +402,7 @@
                     <i class="fas fa-question-circle"></i>
                     <div>
                         <strong>مركز المساعدة</strong>
-                        <p>help.ourapp.com</p>
+                        <p>help.voting-app.com</p>
                     </div>
                 </div>
                 
@@ -397,7 +418,7 @@
     </div>
     
     <div class="footer">
-        <p>© 2023 تطبيقنا. جميع الحقوق محفوظة.</p>
+        <p>© 2023 تطبيق Voting. جميع الحقوق محفوظة.</p>
         <p>آخر تحديث: نوفمبر 2023 | <a href="#" style="color: #4285f4;">سياسة الخصوصية</a></p>
     </div>
 
@@ -408,20 +429,20 @@
             
             openAppBtn.addEventListener('click', function() {
                 // محاولة فتح التطبيق إذا كان مثبتًا
-                const appScheme = 'ourapp://delete-account';
+                const appScheme = 'votingapp://delete-account';
                 window.location.href = appScheme;
                 
                 // إذا فشل فتح التطبيق، توجيه إلى متجر التطبيقات
                 setTimeout(function() {
                     if (document.hidden) {
                         // التطبيق تم فتحه
-                        console.log('تم فتح التطبيق');
+                        console.log('تم فتح تطبيق Voting');
                     } else {
                         // فتح متجر التطبيقات كبديل
                         const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
                         const storeUrl = isIOS 
                             ? 'https://apps.apple.com/app/id123456789' 
-                            : 'https://play.google.com/store/apps/details?id=com.ourapp';
+                            : 'https://play.google.com/store/apps/details?id=com.voting.app';
                         
                         window.location.href = storeUrl;
                     }
@@ -445,24 +466,32 @@
             steps.forEach((step, index) => {
                 step.addEventListener('click', function() {
                     const stepTitles = [
-                        "فتح التطبيق",
+                        "فتح تطبيق Voting",
                         "الإعدادات",
                         "الخصوصية والحساب",
                         "حذف الحساب",
                         "التأكيد النهائي"
                     ];
                     
-                    alert(`الخطوة ${index + 1}: ${stepTitles[index]}\n\nهذه الخطوة ضرورية لإكمال عملية حذف حسابك.`);
+                    alert(`الخطوة ${index + 1}: ${stepTitles[index]}\n\nهذه الخطوة ضرورية لإكمال عملية حذف حسابك من تطبيق Voting.`);
                 });
             });
             
             // إضافة مؤقت لعرض الرسالة التذكيرية
             setTimeout(() => {
-                const reminder = confirm("تذكير: عملية حذف الحساب نهائية ولا يمكن التراجع عنها. هل تريد الاستمرار في قراءة التعليمات؟");
+                const reminder = confirm("تذكير: عملية حذف الحساب من تطبيق Voting نهائية ولا يمكن التراجع عنها. هل تريد الاستمرار في قراءة التعليمات؟");
                 if (!reminder) {
                     window.scrollTo({top: 0, behavior: 'smooth'});
                 }
             }, 10000);
+            
+            // تحديث جميع النصوص لتشمل اسم التطبيق
+            const updateAppName = () => {
+                document.title = "كيفية حذف حسابك | تطبيق Voting";
+                console.log("صفحة تعليمات حذف الحساب لتطبيق Voting جاهزة للاستخدام");
+            };
+            
+            updateAppName();
         });
     </script>
 </body>
